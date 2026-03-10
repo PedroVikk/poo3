@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<!--
+  ============================================================
+  LAB01 - HTML e Javascript
+  Aluno: PEDRO VICTOR SOARES TEOFILO
+  Professor: Daniel Corrêa da Silva
+  Data: 03/03/2025
+  ============================================================
+  Objetivo: Trabalhar com variáveis globais vs. locais
+  e manipulação de texto.
+  ============================================================
+-->
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAB03 - Contador de Cliques</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background-color: #ffffff;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      color: #555;
+      margin-bottom: 0.5rem;
+    }
+
+    h1#contador {
+      font-size: 5rem;
+      color: #3b82f6;
+      margin: 0.5rem 0 1.5rem;
+    }
+
+    .botoes {
+      display: flex;
+      gap: 1rem;
+    }
+
+    button {
+      flex: 1;
+      padding: 0.7rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    #btnIncrementar { background-color: #3b82f6; color: white; }
+    #btnIncrementar:hover { background-color: #2563eb; }
+
+    #btnResetar { background-color: #e5e7eb; color: #333; }
+    #btnResetar:hover { background-color: #d1d5db; }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <h2>Contador de Cliques</h2>
+
+    <!-- h1 que inicia com "0" — valor atualizado via JS -->
+    <h1 id="contador">0</h1>
+
+    <div class="botoes">
+      <button id="btnIncrementar" onclick="incrementar()">Incrementar</button>
+      <button id="btnResetar"     onclick="resetar()">Resetar</button>
+    </div>
+
+  </div>
+
+  <script>
+    /*
+     * Variável GLOBAL com let:
+     * Declarada fora das funções para persistir entre os cliques.
+     * Se fosse 'const', o operador ++ lançaria um TypeError.
+     */
+    let contagem = 0;
+
+    /*
+     * const para referenciar o h1:
+     * Selecionado uma única vez, reutilizado nas duas funções
+     * sem precisar chamar getElementById novamente.
+     */
+    const titulo = document.getElementById('contador');
+
+    /* Soma 1 ao valor e atualiza o h1 */
+    function incrementar() {
+      contagem++;
+      titulo.textContent = contagem;
+    }
+
+    /* Zera o valor e atualiza o h1 */
+    function resetar() {
+      contagem = 0;
+      titulo.textContent = contagem;
+    }
+  </script>
+
+</body>
+</html>

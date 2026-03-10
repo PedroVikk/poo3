@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<!--
+  ============================================================
+  LAB01 - HTML e Javascript
+  Aluno: PEDRO VICTOR SOARES TEOFILO
+  Professor: Daniel Corrêa da Silva
+  Data: 03/03/2025
+  ============================================================
+  Objetivo: Praticar seletores de tag, variáveis de escopo
+  local e eventos de clique.
+  ============================================================
+-->
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAB01 - Conversor de Temperatura</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background-color: #ffffff;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      padding: 0.7rem;
+      font-size: 1rem;
+      background-color: #3b82f6;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-bottom: 1rem;
+    }
+
+    button:hover { background-color: #2563eb; }
+
+    #resultado {
+      padding: 0.8rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 1rem;
+      color: #333;
+      min-height: 2.5rem;
+      background-color: #f9f9f9;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <h1>Conversor de Temperatura</h1>
+
+    <label for="celsius">Temperatura em Celsius:</label>
+    <input type="number" id="celsius" placeholder="Ex: 100" />
+
+    <button onclick="converter()">Converter</button>
+
+    <!-- Div vazia — o resultado será exibido aqui via document -->
+    <div id="resultado"></div>
+
+  </div>
+
+  <script>
+    function converter() {
+
+      // Captura o valor do input e o elemento de exibição usando const
+      const inputCelsius = document.getElementById('celsius');
+      const divResultado = document.getElementById('resultado');
+
+      // Lê o valor e calcula a conversão: F = (C × 9/5) + 32
+      const celsius    = parseFloat(inputCelsius.value);
+      const fahrenheit = (celsius * 9 / 5) + 32;
+
+      // Validação: verifica se o valor é um número válido
+      if (isNaN(celsius)) {
+        divResultado.textContent = 'Por favor, digite um número válido.';
+        return;
+      }
+
+      // Exibe o resultado dentro da div usando o objeto document
+      divResultado.textContent =
+        celsius.toFixed(1) + '°C equivale a ' + fahrenheit.toFixed(2) + '°F';
+    }
+  </script>
+
+</body>
+</html>
